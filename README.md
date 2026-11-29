@@ -29,9 +29,22 @@ Le site s’appuie sur HTML, CSS et un petit script JavaScript. Il n’a pas bes
 - `specialites.html` — explorateur de domaines d’études à partir des spécialités de Première et Terminale.
 - `assets/` — feuille de style et interactions communes.
 
-## Publier gratuitement avec Cloudflare Pages
+## Publier avec GitHub et Cloudflare Pages
 
-Le site ne demande pas de serveur applicatif. Pour le publier avec le téléversement direct de Cloudflare Pages, crée un projet Pages, puis téléverse le contenu de `la-suite-site` — c’est-à-dire le dossier qui contient `index.html`. Le fichier `index.html` devient la page d’accueil et les autres dossiers conservent leurs chemins. Les nouveaux modules sont des pages HTML reliées entre elles : le site peut donc comporter plusieurs pages tout en restant simple à héberger.
+Le site est statique : il ne demande ni serveur applicatif ni compilation. Le dépôt GitHub peut être relié au projet Cloudflare Pages. Quand cette intégration est active, Cloudflare récupère automatiquement les changements poussés sur la branche de production configurée (indiquée ici comme `main`) et publie une nouvelle version. Un commit local seul ne déclenche pas de publication : il faut aussi pousser le commit vers GitHub.
+
+Après avoir modifié et vérifié le site, le cycle habituel est :
+
+```powershell
+git status
+git add -A
+git commit -m "Décrire la mise à jour"
+git push origin main
+```
+
+Remplace `main` par le nom de la branche de production affichée dans les réglages Cloudflare si elle est différente. Dans Cloudflare Pages, vérifie que le bon dépôt GitHub est connecté, que la branche de production est correcte et que le répertoire publié contient `index.html`. Le site étant sans compilation, aucune commande de build n’est nécessaire.
+
+Pour vérifier le dépôt local, utilise `git remote -v` et `git branch --show-current`. Si aucun remote n’est affiché, le dossier local n’est pas relié à GitHub par Git ; récupère d’abord l’URL exacte du dépôt dans GitHub et configure le remote `origin`. Si la branche locale et celle du dépôt distant ne correspondent pas, vérifie leur historique avant de pousser au lieu de renommer ou remplacer une branche à l’aveugle.
 
 Après publication, le site est accessible publiquement à l’adresse fournie par Cloudflare. N’ajoute pas de données personnelles, de mots de passe ou de documents privés dans ce dossier.
 
