@@ -81,10 +81,10 @@ Définir en termes simples les sigles et mots courants. Le lexique complète les
 
 ### Graphe interactif des parcours
 
-- Représenter en 2D les principales voies après un bac général, avec des repères de durée et des liens cliquables vers les fiches existantes.
+- Représenter les principales voies sous forme de réseau de nœuds reliés, avec des filtres, des résumés au clic et des liens vers les fiches existantes.
 - Expliquer les passerelles comme des possibilités soumises à des prérequis, des équivalences et une admission, jamais comme des passages automatiques.
-- Réorganiser le graphe pour qu’il reste lisible sur téléphone, tablette et ordinateur, et navigable au clavier.
-- Respecter le réglage de réduction des animations du système.
+- Adapter le réseau au téléphone, à la tablette et à l’ordinateur, avec des zones tactiles confortables et une navigation au clavier.
+- Utiliser des animations courtes pour aider à suivre les connexions, et respecter le réglage de réduction des animations du système.
 
 ### Explorateur de spécialités
 

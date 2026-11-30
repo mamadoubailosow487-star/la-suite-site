@@ -20,6 +20,24 @@
     });
   }
 
+  const revealTargets = [...document.querySelectorAll(".section-head, .card-grid > *, .feature-grid > *, .route-map > *, .bridge-list > *, .source-box, .comparison-section")];
+  if (revealTargets.length && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    root.classList.add("motion-ready");
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in-view");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .12, rootMargin: "0px 0px -35px 0px" });
+    revealTargets.forEach((target, index) => {
+      target.classList.add("reveal-on-scroll");
+      target.style.setProperty("--reveal-delay", (Math.min(index % 5, 4) * 55) + "ms");
+      revealObserver.observe(target);
+    });
+  }
+
   const toc = document.querySelector(".toc-list");
   if (toc && "IntersectionObserver" in window) {
     const sections = [...toc.querySelectorAll('a[href^="#"]')]
@@ -99,62 +117,88 @@
     }
   }
 
-  const map = document.querySelector("[data-study-map]");
-  const mapDetail = document.querySelector("[data-map-detail]");
-  if (map && mapDetail) {
-    const nodes = {
-      licence: { title: "Licence", family: "Université · généralement 3 ans", text: "La licence approfondit une discipline et associe cours, travaux dirigés et travail personnel. Elle peut permettre de candidater en master, en école ou dans un autre cursus, selon les critères et les places disponibles.", link: "formations/universite.html#licence", label: "Comprendre la licence" },
-      master: { title: "Master", family: "Université · généralement 2 ans après la licence", text: "Le master suit une licence et permet une spécialisation plus poussée. L’entrée dans une mention dépend d’une candidature et des critères publiés par la formation.", link: "formations/universite.html#master-doctorat", label: "Voir master et doctorat" },
-      doctorat: { title: "Doctorat", family: "Après un master · durée variable", text: "Le doctorat est une formation par la recherche. Sa durée et son organisation dépendent du domaine, du projet de recherche et de l’école doctorale.", link: "formations/universite.html#master-doctorat", label: "Voir master et doctorat" },
-      deust: { title: "DEUST", family: "Université · généralement 2 ans", text: "Le diplôme d’études universitaires scientifiques et techniques est un diplôme national à visée professionnelle, préparé à l’université. Les spécialités et les poursuites varient selon les établissements.", link: "formations/universite.html#deust", label: "Voir la fiche DEUST" },
-      sante: { title: "Études de santé", family: "Université · voies et conditions selon la rentrée", text: "Les accès aux études de médecine, maïeutique, odontologie et pharmacie évoluent selon les cohortes et les règles de la rentrée. Consulte la fiche dédiée et les informations officielles à jour.", link: "formations/universite.html#sante", label: "Comprendre l’accès aux études de santé" },
-      enseignement: { title: "Professorat des écoles", family: "Université · cursus et concours selon la rentrée", text: "La licence professorat des écoles et les étapes de recrutement sont présentées avec leur année d’application dans la fiche. Vérifie les règles correspondant à la rentrée visée.", link: "formations/universite.html#enseignement", label: "Voir le parcours vers l’enseignement" },
-      renforce: { title: "Cursus renforcés", family: "Université · organisation selon le cursus", text: "Les CUPGE et licences renforcées combinent une licence avec des enseignements ou une préparation supplémentaire. Le nom, le rythme et les poursuites varient selon l’établissement.", link: "formations/universite.html#renforce", label: "Explorer les parcours renforcés" },
-      bts: { title: "BTS et BTSA", family: "Lycée ou CFA · généralement 2 ans", text: "Ces diplômes nationaux préparent à un domaine professionnel précis, avec un cadre d’études souvent soutenu et des stages. Une poursuite d’études est possible selon le cursus, le dossier et les conditions d’admission.", link: "formations/cursus-courts.html#bts", label: "Découvrir BTS et BTSA" },
-      "licence-pro": { title: "Licence professionnelle", family: "Durée liée au niveau d’entrée", text: "Elle prépare à une spécialisation professionnelle. Elle peut se suivre en un, deux ou trois ans selon le niveau d’entrée et le parcours défini avec la formation. Une admission n’est pas automatique après un diplôme bac + 2.", link: "formations/cursus-courts.html#licence-pro", label: "Comprendre la licence professionnelle" },
-      but: { title: "BUT", family: "IUT · généralement 3 ans", text: "Le bachelor universitaire de technologie est un diplôme national préparé dans un IUT. Il associe cours, projets et mises en situation professionnelle, et confère le grade de licence.", link: "formations/cursus-courts.html#but", label: "Découvrir le BUT" },
-      dnmade: { title: "DN MADE", family: "Lycée ou école · généralement 3 ans", text: "Le diplôme national des métiers d’art et du design associe création, culture, techniques et projets. Les mentions et les établissements proposent des contenus différents.", link: "formations/cursus-courts.html#dnmade", label: "Voir la fiche DN MADE" },
-      dcg: { title: "DCG", family: "Lycée ou école · généralement 3 ans", text: "Le diplôme de comptabilité et de gestion est un diplôme national dans le domaine de la comptabilité, de la gestion et de la finance. Vérifie les poursuites d’études propres à ton cursus.", link: "formations/cursus-courts.html#dcg", label: "Voir la fiche DCG" },
-      poursuite: { title: "Poursuite après un BUT", family: "Après un diplôme de niveau bac + 3", text: "Avec un BUT, une candidature en master ou en école peut être envisagée. Le grade de licence n’entraîne pas une admission automatique : chaque formation examine les dossiers selon ses critères.", link: "formations/cursus-courts.html#but", label: "Comprendre le BUT" },
-      cpge: { title: "CPGE", family: "Lycée · généralement 2 ans", text: "La classe préparatoire aux grandes écoles apporte une formation pluridisciplinaire et prépare à des concours. Des poursuites à l’université peuvent aussi exister selon les crédits validés et les conventions.", link: "formations/prepas.html#cpge", label: "Découvrir les CPGE" },
-      "grande-ecole": { title: "Grandes écoles", family: "Après concours ou admission · durée selon l’école", text: "Les écoles d’ingénieurs, de commerce et d’autres grandes écoles recrutent à différents niveaux. Les voies d’accès, le diplôme délivré et sa reconnaissance sont à vérifier pour chaque cursus.", link: "formations/ecoles-ingenierie-commerce.html#ingenieur", label: "Explorer les grandes écoles" },
-      cpes: { title: "CPES", family: "Sigle utilisé pour deux cursus différents", text: "CPES peut désigner le cycle pluridisciplinaire d’études supérieures ou une classe préparatoire aux études supérieures. Lis l’intitulé complet pour identifier la formation.", link: "formations/prepas.html#cpes", label: "Distinguer les CPES" },
-      pareo: { title: "PaRéO", family: "Diplôme d’université · souvent 1 an", text: "PaRéO permet de découvrir plusieurs domaines, de développer des méthodes et de préciser un projet avant une poursuite d’études. Le contenu varie selon l’établissement.", link: "formations/prepas.html#pareo", label: "Découvrir PaRéO" },
-      "ecoles-specialisees": { title: "Écoles spécialisées", family: "Durées et accès variables selon le domaine", text: "Certaines écoles recrutent après le bac ; d’autres à différents niveaux. Les cursus peuvent durer 2, 3 ou 5 ans. Vérifie le nom exact du diplôme, sa reconnaissance, les frais et les modalités d’admission.", link: "formations/ecoles.html", label: "Voir le panorama des écoles" },
-      ingenieur: { title: "Écoles d’ingénieurs", family: "Souvent 5 ans après le bac ou 3 ans après une prépa", text: "Certaines écoles recrutent après le bac avec un cycle préparatoire intégré ; d’autres après une CPGE ou un cursus supérieur. Vérifie l’habilitation du diplôme d’ingénieur et les modalités d’admission.", link: "formations/ecoles-ingenierie-commerce.html#ingenieur", label: "Comprendre les études d’ingénieur" },
-      commerce: { title: "Commerce et management", family: "Durée et diplôme selon le cursus", text: "Le mot « bachelor » ne suffit pas à connaître le statut d’un programme. Vérifie le diplôme, sa reconnaissance, son visa ou son grade et les frais demandés.", link: "formations/ecoles-ingenierie-commerce.html#commerce", label: "Comparer les types de diplômes" },
-      "sante-social": { title: "Santé, paramédical et travail social", family: "Durées et accès selon le métier", text: "Chaque métier a son diplôme, ses stages et parfois des règles d’exercice. Les études peuvent se faire en institut, à l’université ou dans une école spécialisée.", link: "formations/ecoles-sante-social.html#paramedical", label: "Explorer santé et social" },
-      arts: { title: "Art, design et architecture", family: "Parcours et durées variables", text: "Les cursus peuvent mener à des diplômes nationaux ou d’établissement. En art et en architecture, les durées, les admissions et les statuts dépendent du diplôme préparé.", link: "formations/ecoles-arts-architecture.html#art", label: "Explorer art et architecture" },
-      iep: { title: "Instituts d’études politiques", family: "Cursus pluridisciplinaire · durée variable", text: "Les IEP proposent notamment des enseignements en droit, économie, sciences humaines et sciences politiques. Les admissions diffèrent selon l’établissement.", link: "formations/ecoles-autres-domaines.html#iep", label: "Découvrir les IEP" },
-      "autres-ecoles": { title: "Vétérinaire, sport et autres écoles", family: "Durée et accès selon la spécialité", text: "Ces domaines regroupent des parcours différents, avec leurs propres diplômes, concours ou tests. Consulte les fiches pour repérer les principales voies d’accès.", link: "formations/ecoles-autres-domaines.html#veterinaire", label: "Explorer les autres écoles" }
+  const network = document.querySelector("[data-study-network]");
+  const networkLines = network && network.querySelector("[data-network-lines]");
+  const networkDialog = document.querySelector("[data-network-dialog]");
+  if (network && networkLines && networkDialog) {
+    const nodeInfo = {
+      bac: { title: "Bac général", family: "Point de départ", text: "Plusieurs familles de formations sont accessibles après le bac général. Les attendus, modalités d’accès et diplômes dépendent de chaque cursus.", link: "formations/index.html", label: "Comparer les grandes voies", route: "all" },
+      licence: { title: "Licence", family: "Université · généralement 3 ans", text: "La licence approfondit une discipline et associe cours, travaux dirigés et travail personnel. Elle peut permettre de candidater en master ou dans d’autres cursus selon les critères et les places disponibles.", link: "formations/universite.html#licence", label: "Comprendre la licence", route: "university" },
+      master: { title: "Master", family: "Université · généralement 2 ans après la licence", text: "Le master permet une spécialisation après la licence. L’entrée dans une mention dépend d’une candidature et des critères publiés par la formation.", link: "formations/universite.html#master-doctorat", label: "Voir master et doctorat", route: "university" },
+      doctorat: { title: "Doctorat", family: "Après un master · durée variable", text: "Le doctorat est une formation par la recherche. Sa durée et son organisation dépendent du domaine, du projet et de l’école doctorale.", link: "formations/universite.html#master-doctorat", label: "Voir master et doctorat", route: "university" },
+      sante: { title: "Études de santé", family: "Université · accès selon la rentrée", text: "Les voies d’accès aux études de santé évoluent selon les cohortes et les règles de la rentrée. Consulte les informations officielles à jour.", link: "formations/universite.html#sante", label: "Comprendre les études de santé", route: "university" },
+      bts: { title: "BTS et BTSA", family: "Lycée ou CFA · généralement 2 ans", text: "Ces diplômes nationaux préparent à un domaine professionnel précis, avec un cadre souvent soutenu et des stages. La poursuite dépend du cursus, du dossier et des conditions d’admission.", link: "formations/cursus-courts.html#bts", label: "Découvrir BTS et BTSA", route: "professional" },
+      "licence-pro": { title: "Licence professionnelle", family: "Durée liée au niveau d’entrée", text: "Elle prépare à une spécialisation professionnelle. Sa durée varie selon le niveau d’entrée et le parcours défini avec la formation. L’admission n’est pas automatique après un bac + 2.", link: "formations/cursus-courts.html#licence-pro", label: "Comprendre la licence professionnelle", route: "professional" },
+      but: { title: "BUT", family: "IUT · généralement 3 ans", text: "Le bachelor universitaire de technologie est un diplôme national préparé en IUT. Il associe cours, projets et mises en situation professionnelle, et confère le grade de licence.", link: "formations/cursus-courts.html#but", label: "Découvrir le BUT", route: "professional" },
+      poursuite: { title: "Poursuivre après un BUT", family: "Candidature après un diplôme de niveau bac + 3", text: "Une candidature en master ou en école peut être envisagée. Le grade de licence n’entraîne pas une admission automatique : chaque formation examine les dossiers selon ses critères.", link: "formations/cursus-courts.html#but", label: "Comprendre le BUT", route: "professional" },
+      cpge: { title: "CPGE", family: "Lycée · généralement 2 ans", text: "La classe préparatoire apporte une formation pluridisciplinaire et prépare à des concours. Des poursuites à l’université peuvent exister selon les crédits validés et les conventions.", link: "formations/prepas.html#cpge", label: "Découvrir les CPGE", route: "preparatory" },
+      concours: { title: "Concours", family: "Après la préparation · selon la filière", text: "Les concours donnent accès à certaines écoles selon leurs épreuves, leur classement et leur nombre de places. Les règles varient selon les concours.", link: "formations/prepas.html#cpge", label: "Voir les classes préparatoires", route: "preparatory" },
+      "grande-ecole": { title: "Grandes écoles", family: "Après concours ou admission · durée variable", text: "Les écoles d’ingénieurs, de commerce et d’autres grandes écoles recrutent à différents niveaux. Vérifie la voie d’accès, le diplôme délivré et sa reconnaissance.", link: "formations/ecoles.html", label: "Voir les écoles spécialisées", route: "preparatory" },
+      "ecoles-specialisees": { title: "Écoles spécialisées", family: "Accès, diplômes et durées variables", text: "Certaines écoles recrutent après le bac, d’autres après un premier cursus. Le statut de l’établissement et la nature du diplôme varient : vérifie-les pour chaque formation.", link: "formations/ecoles.html", label: "Voir le panorama des écoles", route: "schools" },
+      domaines: { title: "Des écoles par domaine", family: "Ingénierie, commerce, santé, art et autres secteurs", text: "Un domaine peut réunir plusieurs types d’écoles et de diplômes. Compare les programmes, la voie d’accès et la reconnaissance du diplôme.", link: "formations/ecoles.html", label: "Explorer les domaines", route: "schools" }
     };
-    const showNode = (key, button) => {
-      const item = nodes[key];
-      if (!item) return;
-      for (const node of map.querySelectorAll("[data-node]")) {
-        node.classList.toggle("selected", node === button);
-        node.setAttribute("aria-pressed", String(node === button));
-      }
-      for (const lane of map.querySelectorAll(".pathway-lane")) {
-        lane.classList.toggle("is-active", Boolean(button && lane.contains(button)));
-      }
-      mapDetail.replaceChildren();
-      const label = document.createElement("span"); label.className = "eyebrow"; label.textContent = item.family;
-      const title = document.createElement("h3"); title.textContent = item.title;
-      const text = document.createElement("p"); text.textContent = item.text;
-      const link = document.createElement("a"); link.className = "button secondary"; link.href = item.link; link.textContent = `${item.label} →`;
-      mapDetail.append(label, title, text, link);
-      if (window.matchMedia("(max-width: 920px)").matches) {
-        mapDetail.scrollIntoView({ block: "nearest", behavior: "smooth" });
-      }
+    const edges = [["bac","licence"],["bac","sante"],["bac","bts"],["bac","but"],["bac","cpge"],["bac","ecoles-specialisees"],["licence","master"],["master","doctorat"],["bts","licence-pro"],["but","poursuite"],["cpge","concours"],["concours","grande-ecole"],["ecoles-specialisees","domaines"],["cpge","licence","bridge"]];
+    const nodeButtons = [...network.querySelectorAll("[data-network-node]")];
+    const nodeByKey = new Map(nodeButtons.map((node) => [node.dataset.node,node]));
+    const filterButtons = [...document.querySelectorAll("[data-network-filter]")];
+    const svgNs = "http://www.w3.org/2000/svg";
+    let drawnEdges = []; let activeFilter = "all"; let selectedNode = null;
+    const allowed = (key) => { const route = nodeByKey.get(key)?.dataset.route; return activeFilter === "all" || route === activeFilter || route === "all"; };
+    const applyState = () => {
+      nodeButtons.forEach((node) => { const visible = allowed(node.dataset.node); node.classList.toggle("is-dimmed",!visible); node.classList.toggle("is-connected",visible && activeFilter !== "all"); });
+      drawnEdges.forEach((edge) => {
+        const fromRoute = nodeByKey.get(edge.dataset.from)?.dataset.route;
+        const toRoute = nodeByKey.get(edge.dataset.to)?.dataset.route;
+        const onFilter = (allowed(edge.dataset.from) && allowed(edge.dataset.to)) ||
+          (edge.dataset.kind === "bridge" && (fromRoute === activeFilter || toRoute === activeFilter));
+        edge.classList.toggle("is-dimmed",!onFilter);
+        edge.classList.toggle("is-active",onFilter && (activeFilter !== "all" || edge.dataset.from === selectedNode || edge.dataset.to === selectedNode));
+      });
     };
-    for (const button of map.querySelectorAll("[data-node]")) {
-      button.setAttribute("aria-pressed", "false");
-      button.setAttribute("aria-controls", "graph-detail");
-      button.addEventListener("click", () => showNode(button.dataset.node, button));
-    }
+    const setFilter = (filter) => { activeFilter = filter; filterButtons.forEach((button) => button.setAttribute("aria-pressed",String(button.dataset.networkFilter === filter))); applyState(); };
+    const drawEdges = () => {
+      const board = network.getBoundingClientRect(); if (!board.width || !board.height) return;
+      networkLines.setAttribute("viewBox","0 0 " + board.width + " " + board.height); networkLines.replaceChildren(); drawnEdges = [];
+      const rects = new Map([...nodeByKey].map(([key,node]) => [key,node.getBoundingClientRect()]));
+      const center = (rect) => ({x:rect.left-board.left+rect.width/2,y:rect.top-board.top+rect.height/2});
+      const boundary = (point,rect,ux,uy,inset) => { const rx=Math.max(2,rect.width/2-inset), ry=Math.max(2,rect.height/2-inset); const scale=Math.min(rx/Math.max(Math.abs(ux),.001),ry/Math.max(Math.abs(uy),.001)); return {x:point.x+ux*scale,y:point.y+uy*scale}; };
+      edges.forEach((edge,index) => {
+        const a=rects.get(edge[0]), b=rects.get(edge[1]); if (!a || !b) return;
+        const ca=center(a), cb=center(b), dx=cb.x-ca.x, dy=cb.y-ca.y, length=Math.max(1,Math.hypot(dx,dy)), ux=dx/length, uy=dy/length;
+        const p1=boundary(ca,a,ux,uy,0), p2=boundary(cb,b,-ux,-uy,8), curve=Math.min(110,length*.34);
+        const path=document.createElementNS(svgNs,"path");
+        path.setAttribute("d","M "+p1.x+" "+p1.y+" C "+(p1.x+ux*curve)+" "+(p1.y+uy*curve)+", "+(p2.x-ux*curve)+" "+(p2.y-uy*curve)+", "+p2.x+" "+p2.y);
+        path.setAttribute("class","network-edge"); path.dataset.from=edge[0]; path.dataset.to=edge[1];
+        if (edge[2]) path.dataset.kind=edge[2];
+        path.style.animationDelay=(index*45)+"ms"; networkLines.append(path); drawnEdges.push(path);
+      });
+      applyState();
+    };
+    const fillDialog = (key) => {
+      const item=nodeInfo[key]; if (!item) return;
+      networkDialog.querySelector("[data-network-family]").textContent=item.family;
+      networkDialog.querySelector("[data-network-title]").textContent=item.title;
+      networkDialog.querySelector("[data-network-text]").textContent=item.text;
+      const link=networkDialog.querySelector("[data-network-link]"); link.href=item.link; link.textContent=item.label+" →";
+    };
+    nodeButtons.forEach((button,index) => {
+      button.setAttribute("aria-controls","network-dialog"); button.style.animationDelay=(Math.min(index*28,168))+"ms"; button.classList.add("is-in-view");
+      button.addEventListener("click",() => {
+        const key=button.dataset.node, item=nodeInfo[key]; if (!item) return;
+        selectedNode=key; nodeButtons.forEach((node) => { const selected=node===button; node.classList.toggle("is-selected",selected); node.setAttribute("aria-pressed",String(selected)); });
+        setFilter(item.route==="all" ? "all" : item.route); fillDialog(key);
+        if (typeof networkDialog.showModal==="function") networkDialog.showModal(); else networkDialog.setAttribute("open","");
+      });
+    });
+    const closeDialog = () => { if (typeof networkDialog.close==="function" && networkDialog.open) networkDialog.close(); else networkDialog.removeAttribute("open"); };
+    networkDialog.querySelector("[data-network-close]").addEventListener("click",closeDialog);
+    networkDialog.addEventListener("click",(event) => { if (event.target===networkDialog) closeDialog(); });
+    const reset=document.querySelector("[data-network-reset]");
+    if (reset) reset.addEventListener("click",() => { selectedNode=null; nodeButtons.forEach((node) => { node.classList.remove("is-selected"); node.setAttribute("aria-pressed","false"); }); setFilter("all"); closeDialog(); });
+    filterButtons.forEach((button) => button.addEventListener("click",() => { selectedNode=null; nodeButtons.forEach((node) => { node.classList.remove("is-selected"); node.setAttribute("aria-pressed","false"); }); setFilter(button.dataset.networkFilter); }));
+    if ("ResizeObserver" in window) new ResizeObserver(drawEdges).observe(network); else window.addEventListener("resize",drawEdges,{passive:true});
+    requestAnimationFrame(drawEdges);
   }
-
   const specialtyResults = document.querySelector("[data-specialty-results]");
   if (specialtyResults) {
     const premiere = document.querySelector('[data-specialty-stage="premiere"]');
