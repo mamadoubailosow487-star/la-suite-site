@@ -8,7 +8,7 @@ Un site d’information statique, conçu pour s’ouvrir sur téléphone et ordi
 2. Pour un aperçu fiable, lance un petit serveur local dans ce dossier (par exemple `python -m http.server 8000`), puis ouvre `http://localhost:8000` dans ton navigateur. Tu peux aussi ouvrir `index.html` directement.
 3. Utilise les liens du menu pour parcourir les autres pages. Le serveur local permet au navigateur de partager correctement le thème choisi entre les pages.
 
-Le site s’appuie sur HTML, CSS et un petit script JavaScript. Il n’a pas besoin d’installation ou de compilation. Il n’y a pas de police ni de service distant à charger pour afficher les pages. Le parcours Parcoursup, la carte interactive et l’explorateur de spécialités fonctionnent dans le navigateur. Aucun profil ou choix n’est envoyé ou enregistré ; seul le thème choisi est conservé localement pour garder le même affichage entre les pages.
+Le site s’appuie sur HTML, CSS et un petit script JavaScript. Il n’a pas besoin d’installation ou de compilation. Il n’y a pas de police ni de service distant à charger pour afficher les pages. Le parcours Parcoursup, le graphe interactif des parcours post-bac et l’explorateur de spécialités fonctionnent dans le navigateur. Aucun profil ou choix n’est envoyé ou enregistré ; seul le thème choisi est conservé localement pour garder le même affichage entre les pages.
 
 ## Pages du site
 
@@ -25,7 +25,7 @@ Le site s’appuie sur HTML, CSS et un petit script JavaScript. Il n’a pas bes
 - `organiser.html` — lieux d’études, rythme, admissions, niveaux, diplômes, reconnaissance, alternance et frais.
 - `lexique.html` — définitions avec une recherche rapide.
 - `parcoursup-2027.html` — calendrier, vœux, dossier, réponses et ressources de la procédure 2027.
-- `carte-etudes.html` — carte 2D interactive des grandes voies et des passerelles possibles.
+- `carte-etudes.html` — graphe interactif des voies post-bac, de leurs durées repères et des passerelles possibles.
 - `specialites.html` — explorateur de domaines d’études à partir des spécialités de Première et Terminale.
 - `assets/` — feuille de style et interactions communes.
 

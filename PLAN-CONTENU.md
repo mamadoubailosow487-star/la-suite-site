@@ -4,6 +4,8 @@
 
 **Objectif :** aider les élèves de bac général à comprendre les études supérieures, leurs formats, leurs diplômes, leur vocabulaire, les étapes de Parcoursup et les liens possibles entre spécialités et domaines d’études.
 
+Le contenu s’adresse aux élèves de Terminale générale qui s’informent sur les formations post-bac, sans être limité à une classe, un établissement ou un pays.
+
 Cette version est informative. Elle ne donne pas de recommandation individuelle et ne prédit pas une admission. Elle explique Parcoursup 2027 à partir des sources officielles, sans traiter les candidatures des visiteurs. Les choix de l’explorateur de spécialités restent temporaires dans la page et ne sont pas transmis ni sauvegardés.
 
 Le site présente les grandes familles de cursus en France, sans prétendre recenser chaque établissement ou chaque formation locale. Les conditions d’accès, les attendus, les frais et les diplômes peuvent varier d’un cursus à l’autre : les pages renvoient aux sources officielles utiles.
@@ -19,6 +21,7 @@ Le site présente les grandes familles de cursus en France, sans prétendre rece
 
 - Présenter les grandes familles après un bac général et renvoyer vers des explications plus détaillées.
 - Situer chaque voie : où l’on étudie, durée habituelle, façon d’apprendre et diplôme préparé.
+- Comparer les principaux cursus selon leur cadre, leur rythme, leur durée repère et les points à vérifier.
 
 ### Université
 
@@ -76,11 +79,12 @@ Définir en termes simples les sigles et mots courants. Le lexique complète les
 - Donner les repères sur les délais, les listes d’attente, la phase complémentaire, l’apprentissage et l’accompagnement CAES.
 - Renvoyer vers les pages officielles et les vidéos de Parcoursup ; dater chaque vérification car les règles et échéances changent selon la session.
 
-### Carte interactive des études
+### Graphe interactif des parcours
 
-- Représenter en 2D les principales voies après le bac général, avec des durées usuelles et des liens vers les fiches existantes.
+- Représenter en 2D les principales voies après un bac général, avec des repères de durée et des liens cliquables vers les fiches existantes.
 - Expliquer les passerelles comme des possibilités soumises à des prérequis, des équivalences et une admission, jamais comme des passages automatiques.
-- Garder la carte navigable sur mobile et accessible au clavier.
+- Réorganiser le graphe pour qu’il reste lisible sur téléphone, tablette et ordinateur, et navigable au clavier.
+- Respecter le réglage de réduction des animations du système.
 
 ### Explorateur de spécialités
 

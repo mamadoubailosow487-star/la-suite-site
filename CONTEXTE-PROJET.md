@@ -49,21 +49,16 @@ Le site n'a pas vocation à remplacer les organismes officiels d'information.
 3. Public cible
 Public principal
 élèves de Terminale générale ;
-lycée français en Guinée ;
-préparation du Baccalauréat général français ;
-poursuite probable d'études en France.
-Contexte important
-Le site s'adresse à des élèves ayant souvent un double contexte :
+préparation du baccalauréat général ;
+élèves qui souhaitent comprendre les formations post-bac, notamment dans l'enseignement supérieur français.
 
-scolarisation en Guinée ;
-orientation vers l'enseignement supérieur français.
-Ne pas raisonnablement supposer que leur situation correspond à celle d'un élève scolarisé en France métropolitaine.
+Le site s'adresse à tous les élèves concernés, sans se limiter à une classe, un établissement ou un pays.
+Ne pas supposer que chaque élève a le même établissement, le même statut ou les mêmes démarches.
 
 Ne pas étendre automatiquement le contenu :
 
 aux bacs technologiques ;
-aux bacs professionnels ;
-à tous les systèmes éducatifs étrangers.
+aux bacs professionnels.
 4. Périmètre actuel
 Inclus
 Bac général
@@ -77,7 +72,8 @@ Parcoursup
 Spécialités du bac général
 Organisation des démarches
 Lexique orientation
-Contexte Guinée → France
+Comparaison des principales voies post-bac
+Graphe interactif des parcours
 Exclus actuellement
 Bac technologique
 Bac professionnel
@@ -99,7 +95,7 @@ Principe 4
 Comparer honnêtement les options.
 
 Principe 5
-Prendre en compte le contexte Guinée → France.
+Tenir compte des différences entre les formations et les situations des élèves.
 
 Principe 6
 Favoriser l'autonomie de l'élève.
@@ -166,14 +162,12 @@ organiser.html
 lexique.html
 Ne jamais inventer le contenu d'une page uniquement à partir de son nom.
 
-9. Contexte Guinée → France
-Cette partie est considérée comme critique.
+9. Différences entre formations et démarches
+Les contenus doivent présenter les repères généraux sans supposer que toutes les formations ont les mêmes conditions, les mêmes diplômes ou les mêmes démarches.
 
-Les contenus concernant les études en France doivent tenir compte du contexte particulier des élèves préparant un bac français depuis la Guinée.
+Distinguer clairement les règles qui dépendent d'une formation, d'un établissement, d'une rentrée ou de la situation de l'élève.
 
-Distinguer clairement les procédures, démarches et statuts lorsque ceux-ci dépendent du profil de l'élève.
-
-Ne jamais présenter une procédure comme universelle lorsqu'elle dépend du contexte individuel.
+Ne jamais présenter une procédure comme universelle lorsqu'elle dépend du profil individuel.
 
 10. Profil du créateur
 Le profil du créateur peut être utilisé comme exemple.
@@ -185,23 +179,24 @@ Le site doit rester neutre.
 Profil :
 
 Élève de Terminale générale
-Bac français en Guinée
+Préparation du baccalauréat général
 Spécialités : Mathématiques et NSI
-Intérêts : informatique, systèmes, IA, robotique, autonomie financière, développement technologique de la Guinée
+Intérêts : informatique, systèmes, IA, robotique, autonomie financière et développement technologique
 11. Décisions prises
 Décidé
-Public principal : la classe
+Public principal : élèves de Terminale générale, sans restriction à une classe ou à un pays
 Bac général uniquement
+Pas de contenu éditorial dédié à un pays, un établissement ou un statut scolaire en particulier
 Publication déjà réalisée
 Hébergement en place
+Graphe interactif et comparaison des principales voies
 12. Questions ouvertes
 Ne jamais trancher à la place du créateur.
 
 Questions ouvertes :
 
-Classe ou public plus large ?
-Site documentaire ou plateforme interactive ?
-Bac général uniquement ou extension future ?
+Extension éventuelle au-delà du bac général ?
+Niveau d'interactivité au-delà du graphe et des explorateurs actuels ?
 Toute proposition doit reconnaître explicitement que ces questions ne sont pas encore résolues.
 
 13. Points à vérifier avant publication
@@ -281,7 +276,6 @@ Parcoursup
 Ministère de l'Enseignement supérieur
 Ministère de l'Éducation nationale
 Onisep
-Campus France
 Sites officiels des établissements
 Sources administratives compétentes
 Privilégier toujours la source officielle la plus proche de l'information concernée.
